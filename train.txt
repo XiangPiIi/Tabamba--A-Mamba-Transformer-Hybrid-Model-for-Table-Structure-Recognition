@@ -1,0 +1,14 @@
+train:
+
+export NCCL_P2P_LEVEL=NVL CUDA_VISIBLE_DEVICES=0,1 && cd src && source $(conda info --base)/etc/profile.d/conda.sh && conda activate adp && torchrun --rdzv-backend=c10d --rdzv_endpoint localhost:0 --nnodes=1 --nproc_per_node=2 -m main ++name=val   model/model/backbone=imgcnn ++model.model.encoder.nlayer=2 ++model.model.decoder.nlayer=4 ++model.model.backbone.backbone._target_=torchvision.models.resnet34 ++model.model.backbone.output_channels=512 trainer/train/optimizer=adamw ++trainer.train.batch_size=40 ++trainer.valid.batch_size=24 ++trainer.mode="train"   ++trainer.test.model=/home/lxj/project/TSR/Mamba_Trigger/experiments/EXP_mamba_Double/model/best.pt
+
+
+test:
+export CUDA_VISIBLE_DEVICES=0,1 && cd src && source $(conda info --base)/etc/profile.d/conda.sh && conda activate adp && torchrun --rdzv-backend=c10d --rdzv_endpoint localhost:0 --nnodes=1 --nproc_per_node=2 -m main ++name=val ++dataset.root_dir="/rxhui/lxj/download/PubTableNet/pubtabnet" model/model/backbone=imgcnn ++model.model.encoder.nlayer=2 ++model.model.decoder.nlayer=4 ++model.model.backbone.backbone._target_=torchvision.models.resnet18 ++model.model.backbone.output_channels=512 trainer/train/optimizer=adamw ++trainer.train.batch_size=40 ++trainer.valid.batch_size=32 ++trainer.mode="test" ++trainer.test.model=/home/lxj/project/TSR/Mamba_Trigger/experiments/model/best.pt
+
+score:
+
+cd src &&python -m utils.teds -f "/rxhui/lxj/workspace/table_rec/temp/temp2/MyTestBug/tsr_Only_VmambaBlock_HybridDecoder_Shared_Decoder_EmptyCell_Trigger/experiments/EXP_mamba_Double1/html_table_result.json" -s
+
+可视化：
+export CUDA_VISIBLE_DEVICES=7 && cd src && source $(conda info --base)/etc/profile.d/conda.sh && conda activate adp && torchrun --rdzv-backend=c10d --rdzv_endpoint localhost:0 --nnodes=1 --nproc_per_node=1 /rxhui/lxj/workspace/table_rec/temp/temp2/MyTestBug/tsr_Only_VmambaBlock_HybridDecoder_Shared_Decoder_EmptyCell_Trigger/infer-for.py ++name=hebingshenjibaogao-jiayinhao-jiakuohao-unk-solved-jiazai-PTN    model/model/backbone=imgcnn ++model.model.encoder.nlayer=2 ++model.model.decoder.nlayer=4 ++model.model.backbone.backbone._target_=torchvision.models.resnet18 ++model.model.backbone.output_channels=512 trainer/train/optimizer=adamw ++trainer.train.batch_size=1 ++trainer.valid.batch_size=1 ++trainer.mode="test" ++trainer.test.model=/rxhui/lxj/workspace/table_rec/temp/temp2/MyTestBug/tsr_Only_VmambaBlock_HybridDecoder_Shared_Decoder_EmptyCell_Trigger/experiments/hebingshenjibaogao-jiayinhao-jiakuohao-unk-solved-jiazai-PTN/model/best.pt

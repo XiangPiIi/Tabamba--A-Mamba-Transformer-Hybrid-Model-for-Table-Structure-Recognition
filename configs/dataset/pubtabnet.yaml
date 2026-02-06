@@ -1,0 +1,11 @@
+root_dir: null
+json_html: PubTabNet_With_EmptyCell_WithBbox2.0.0.jsonl #PubTabNet_With_EmptyCell_WithBbox2.0.0.jsonl # mini_pubtabnet_examples_process.jsonl #/rxhui/lxj/download/PubTableNet/pubtabnet/PubTabNet_With_EmptyCell_WithBbox2.0.0.jsonl #mini_pubtabnet_examples.jsonl #PubTabNet_2.0.0.jsonl #mini_pubtabnet_examples.jsonl
+label_type: structure
+mean:
+  - 240.380
+  - 240.390
+  - 240.486
+std:
+  - 45.735
+  - 45.785
+  - 45.756

@@ -1,0 +1,4 @@
+本文件夹为做后续计算用：
+
+GetMap.py ---- 多线程计算map
+GetContentOut.py ---- 获取预测结果的OCR对应的Content
