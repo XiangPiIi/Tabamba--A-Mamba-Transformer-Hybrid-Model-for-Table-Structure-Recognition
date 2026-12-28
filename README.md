@@ -1,3 +1,23 @@
+# Tabamba
+
+This repository contains the **official implementation** of our paper [Tabamba: a Mamba-Transformer hybrid model for table structure recognition](https://dlnext.acm.org/doi/10.1007/s00530-026-02276-z), published in *Multimedia Systems* (2026).
+
+## Citation
+
+If you use our code or experimental results, please cite our paper.
+
+```bibtex
+@article{xiang2026tabamba,
+  author  = {Xiang, Junqi and Li, Xingjie and Wu, Hong},
+  title   = {{Tabamba}: a {Mamba-Transformer} hybrid model for table structure recognition},
+  journal = {Multimedia Systems},
+  year    = {2026},
+  volume  = {32},
+  pages   = {290},
+  doi     = {10.1007/s00530-026-02276-z}
+}
+```
+
 ## Environment Setup
 
 conda create -n adp python=3.9.12
